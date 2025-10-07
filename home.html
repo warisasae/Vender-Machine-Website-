@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Food</title> 
+    <style>
+         body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container { 
+            color: aliceblue;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-image: url('images/Healthy Food.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: top;
+            border-radius: 10px;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 48px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .status { 
+            margin-top: 2%;
+            text-align: center;
+            margin-bottom: 20px; /* Space below the status */
+        }
+
+        .status-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .available {
+            background-color: greenyellow; /* Green for available */
+        }
+
+        .not-available {
+            background-color: red; /* Red for not available */
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 200px;
+        }
+
+        .button-group a:hover {
+            transform: scale(1.05);
+        }
+
+        .button {
+            background-color: white;
+            color: black;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 18px;
+            display: inline-block;
+            margin: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        /* CSS สำหรับ Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .popup-content img{
+            width: 150px;
+            height: 150px;
+        }
+
+        .close-btn {
+            background-color: #ff6347;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Status Indicator -->
+        <div class="status">
+            <div class="status-circle available"></div>
+            <span>สถานะ: พร้อมใช้งาน</span>
+        </div>
+
+        <h1>Healthy Food</h1>
+
+        <div class="button-group">
+            <a href="salad.html" class="button">สั่งอาหาร</a>
+            <a class="button" onclick="openPopup('problemPopup')">แจ้งปัญหา</a>
+        </div>
+    </div>
+
+    <!-- Popup สำหรับการแจ้งปัญหา -->
+    <div id="problemPopup" class="popup">
+        <div class="popup-content">
+            <h2>แจ้งปัญหา</h2>
+            <img src="images/line.jpg" alt="nomeat">
+            <h4>สเเกน QR code เพื่อแจ้งปัญหาการใช้งาน</h4>
+            <button class="close-btn" onclick="closePopup('problemPopup')">ปิด</button>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันเปิด Popup
+        function openPopup(popupId) {
+            document.getElementById(popupId).style.display = "flex";
+        }
+
+        // ฟังก์ชันปิด Popup
+        function closePopup(popupId) {
+            document.getElementById(popupId).style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
